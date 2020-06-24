@@ -33,7 +33,7 @@ __STATIC_INLINE uint32_t SysTick_Config(uint32_t ticks)
 
 /*@} end of CMSIS_Core_SysTickFunctions */
 ```
-
+AHB가 72MHz라 가정하고, AHB/8 클럭을 SysTick Count 입력으로 
 `SysTick_Config(9000)` 으로 설정하면, 1ms마다 SysTick_Handler가 호출되게 된다.
 
 
