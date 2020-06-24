@@ -35,3 +35,6 @@ __STATIC_INLINE uint32_t SysTick_Config(uint32_t ticks)
 ```
 
 `SysTick_Config(9000)` 으로 설정하면, 1ms마다 SysTick_Handler가 호출되게 된다.
+
+
+1MHz로 설정하면 1초 동안 1,000,000 개의 클럭 펄스가 발생한다는 의미
