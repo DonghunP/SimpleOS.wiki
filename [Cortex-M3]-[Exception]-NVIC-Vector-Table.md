@@ -1,10 +1,19 @@
 ## Exception Priority-Based 동작 4가지    
 ### Pre-emption   
-- 현재의 exception priority 보다 더 높은 priority를 가진 exception이 새롭게 발생함.
-- **pended interrupt**가 active ISR이나 thread보다 높은 priority를 가졌을 경우.  
-- 한 ISR이 다른 것을 pre-empts 할 때 interrupt는 nested 된다.  
+- 현재의 exception priority 보다 더 높은 priority를 가진 exception이 새롭게 발생할 경우.
+- **pended interrupt**가 active ISR이나 thread보다 높은 priority를 가졌을 경우, 한 ISR이 다른 것을 pre-empts하며 interrupt는 nested 된다.  
 - exception에 진입할 때 processor는 자동으로 processor 상태를 stack에 저장한다.  
-- 이와 동시에 병렬로 interrup에 해당하는 vector를 fetch해 온다.  
+- processor 상태가 저장되는 것은 System bus와 DCode bus를 통해 수행된다.  
+- 이와 동시에 병렬로 interrupt에 해당하는 vector를 fetch해 온다.  
+- vector fetch는 Vector Table Offset Register(VTOR)에 따라 저장된 vector table의 위치에 따라 System bus 혹은 ICode bus를 통해 수행된다.
+  
+### Tail-Chaining
+- (생략)  
+    
+### Return  
+- stacked ISR이나 Thread Mode보다 더 높은 priority를 가진 pending exception이 없으면, processor는 stack을 pop 하고, return 수행.
+- ISR 종료 시점에 자동으로 processor 상태가 복구되는데, 이 과정에서 더 높은 priority를 가진 ISR이 새롭게 발생하면, 복구 과정을 생략하고  
+  tail-chaining 처럼 새로운 ISR로 control을 넘기게 된다.  
   
   
 
