@@ -12,9 +12,18 @@
     
 ### Return  
 - stacked ISR이나 Thread Mode보다 더 높은 priority를 가진 pending exception이 없으면, processor는 stack을 pop 하고, return 수행.
-- ISR 종료 시점에 자동으로 processor 상태가 복구되는데, 이 과정에서 더 높은 priority를 가진 ISR이 새롭게 발생하면, 복구 과정을 생략하고  
+- ISR 종료 시점에 자동으로 processor 상태가 복구되는데, 이 과정에서 더 높은 priority를 가진 ISR이 새롭게 발생하면, 복구 과정을 생략하고   
   tail-chaining 처럼 새로운 ISR로 control을 넘기게 된다.  
   
+### Late-arriving
+- (생략)  
+
+매우 많은 우선순위를 갖게되면 priority control이 매우 복잡해질 수 있다. 그래서 NVIC는 **priority grouping**을 지원한다.  
+Application Interrupt and Reset Control Register(**SCB_AIRCR**)에 있는 PRIGROUP field를 사용해서 모든 PRI_N을  
+**pre-emption priority field**와 **sub priority field**로 나누어서 사용할 수 있도록 한다.  
+ pre-emption priority group을 group priority로서 사용하는 것이다.  
+  
+
   
 
 ```c
