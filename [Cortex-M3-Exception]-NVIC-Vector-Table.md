@@ -74,4 +74,4 @@ void NVIC_Init(NVIC_InitTypeDef* NVIC_InitStruct)
 }
 ```
 [Reference]  
-PM0056, Cortex-M# programming manual  
+PM0056, Cortex-M3 programming manual  
