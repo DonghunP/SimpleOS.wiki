@@ -32,15 +32,18 @@ void Delay(__IO uint32_t nTime)
   
 실제 예제에서는 **TimingDelay_Decrement** 함수가 아닌 **Delay**(e.g. Delay(1000) : 1초 Delay) 함수를 사용한다.  
   
-왜 굳이 **TimingDelay_Decrement **함수를 직접사용하지 않고, 3개 함수(SysTick_Handler, TimingDelay_Decrement, Delay)가 등장해야 했을까.
+왜 굳이 **TimingDelay_Decrement** 함수를 직접 사용하지 않고, 3개 함수(**SysTick_Handler**, **TimingDelay_Decrement**, **Delay**)씩이나 등장해야 했을까.
   
 ---
 
 이유는 다음과 같다. **SysTick_Handler**는 **Vector Table**에 정의된 함수이고, 인터럽트가 일어날 때 마다 호출될 수 밖에 없다.  
   
-여기서 아래와 같이 코드를 구성한다면,  **nTime** 인자가 감소할 수 있을까... 감소는 커녕 지연(Delay)을 구현한 것이 아니다.
+여기서 아래와 같이 코드를 구성한다면,  **nTime** 인자가 감소할 수 있을까... 감소는 커녕 지연(Delay)을 구현한 것이 아니다.  
+인자 nTime은 매번 새로 갱신되어 감소하지 않는다.  
   
 ```c
+//[Caution] error code
+
 void TimingDelay_Decrement(__IO uint32_t nTime);
 
 void SysTick_Handler(void)
