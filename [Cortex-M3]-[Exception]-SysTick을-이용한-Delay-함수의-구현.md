@@ -62,4 +62,5 @@ void TimingDelay_Decrement(__IO uint32_t nTime)
 ```
   
 따라서, 하는 수 없이 **호출자**(**SysTick_Handler**)에서 **감소자 함수**(**TimingDelay_Decrement**)를 계속 호출.  
+   
 **사용자 함수**(**Delay**)에서 **volatile 변수**(**TimingDelay**) **설정**구조로 갈 수 밖에 없는 것이다. 
