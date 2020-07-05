@@ -18,11 +18,22 @@
 ### Late-arriving
 - (생략)  
 
+NVIC는 software-assigned priority levels을 지원한다. 0 ~ 255까지 우선순위 값을 지정할 수 있다. 하지만, 소프트웨어에 의한 우선순위 지정은 **Reset**, **NMI**(Non maskable Interrupt), **HardFault**에는 영향을 미치지 못한다. 
+
 매우 많은 우선순위를 갖게되면 priority control이 매우 복잡해질 수 있다. 그래서 NVIC는 **priority grouping**을 지원한다.  
 Application Interrupt and Reset Control Register(**SCB_AIRCR**)에 있는 PRIGROUP field를 사용해서 모든 PRI_N을  
 **pre-emption priority field**와 **sub priority field**로 나누어서 사용할 수 있도록 한다.  
  pre-emption priority group을 group priority로서 사용하는 것이다.  
   
+```c
+void NVIC_SetPriority(IRQn_Type IRQn, uint32_t priority)
+{
+  if(IRQn < 0) {
+    SCB->SHP[((uint32_t)(IRQn) & 0xF)-4] = ((priority << (8 - __NVIC_PRIO_BITS)) & 0xff); } /* set Priority for Cortex-M3 System Interrupts */
+  else {
+    NVIC->IP[(uint32_t)(IRQn)] = ((priority << (8 - __NVIC_PRIO_BITS)) & 0xff);    }        /* set Priority for device specific Interrupts      */
+}
+```
 
   
 
