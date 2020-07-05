@@ -24,7 +24,7 @@ void Delay(__IO uint32_t nTime)
 //e.g. Delay(1000);
 ```
   
-구현을 잘보자. **SysTick_Config**(SysTick Configuration 참조)를 통해 1ms 마다 **SysTick_Handler**함수가 호출되게 한다.  
+구현을 잘보자. **SysTick_Config**(SysTick Configuration 글 참조)를 통해 1ms 마다 **SysTick_Handler**함수가 호출되게 한다.  
   
 이때 **SysTick_Handler**는 **TimingDelay_Decrement** 함수를 계속 호출한다.  
   
