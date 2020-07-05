@@ -21,7 +21,12 @@ void Delay(__IO uint32_t nTime)
   while(TimingDelay != 0);
 }
 
-//e.g. Delay(1000);
+/* e.g. 
+int main()
+{
+    Delay(1000);
+}
+*/
 ```
   
 구현을 잘보자. **SysTick_Config**(SysTick Configuration 글 참조)를 통해 1ms 마다 **SysTick_Handler**함수가 호출되게 한다.  
