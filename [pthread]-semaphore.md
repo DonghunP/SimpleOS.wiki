@@ -42,7 +42,7 @@ typedef struct{
     sem_t bar;
 } FooBar;
 
-/* 초기 몇개 방을 만들건지 n으로 결정 */
+/* 초기 몇개 방을 만들건지 sem_init으로 결정 */
 FooBar* fooBarCreate(int n){
     FooBar* obj = (FooBar *)malloc(sizeof(FooBar));
     obj->n = n;
