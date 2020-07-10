@@ -63,3 +63,6 @@ int main(){
     return 0;
 }
 ```
+
+**[Reference]**  
+https://leetcode.com/problems/print-foobar-alternately/  
