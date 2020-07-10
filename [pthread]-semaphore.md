@@ -15,9 +15,9 @@ int pthread_create(pthread_t *thread,               // 스레드 식별자
 void *foo(FooBar* obj){
     for(int i=0; i<obj->n; i++)
     {
-        sem_wait(&obj->bar);
+        sem_wait(&obj->bar);  // (1) bar 방문을 먼저 연다
         printFoo();
-        sem_post(&obj->foo);
+        sem_post(&obj->foo);  // (2) 키를 foo 에게 넘겨준다.
     }
 }
 
@@ -47,7 +47,7 @@ FooBar* fooBarCreate(int n){
     FooBar* obj = (FooBar *)malloc(sizeof(FooBar));
     obj->n = n;
     sem_init(&obj->foo, 0, 0);
-    sem_init(&obj->bar, 0, 1);
+    sem_init(&obj->bar, 0, 1);  // 키 한개를 bar에게 먼저 준다.
     return obj;
 }
 
@@ -57,7 +57,7 @@ int main(){
     FooBar* obj=fooBarCreate(n);     // 구조체 포인터 생성
     pthread_t a,b;
     pthread_create(&a,NULL,foo,obj); // 생성한 객체 obj가 스레드 함수의 매개변수로 넘겨진다.
-    pthread_create(&b,NULL,bar,obj); // 객체 안에는 
+    pthread_create(&b,NULL,bar,obj); 
     pthread_join(a,NULL);
     pthread_join(b,NULL);
     return 0;
