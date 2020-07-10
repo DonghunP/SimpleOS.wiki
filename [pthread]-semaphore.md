@@ -1,0 +1,61 @@
+```c
+int sem_init( sem_t * sem,        // 초기화 해야할 세마포어
+ 	      int pshared,        // 프로세스간 공유여부를 설정하는 값
+ 	      unsigned value);    // 쵝화된 세마포어레 할당하는 값
+
+
+int pthread_create(pthread_t *thread,               // 스레드 식별자
+                   const pthread_attr_t *attr,      // 스레드 특성 지정
+                   void *(*start_routine)(void *),  // 스레드 함수(함수 포인터)
+                   void *arg);                      // 스레드 함수에 넘겨질 매개변수
+
+```
+
+```c
+void *foo(FooBar* obj){
+    for(int i=0; i<obj->n; i++)
+    {
+
+
+    }
+}
+
+void *bar(FooBar* obj){
+    for(int i=0; i<obj->n; i++)
+    {
+
+
+    }
+}
+
+```
+
+
+```c
+typedef struct{
+    int n;
+    sem_t foo;
+    sem_t bar;
+} FooBar;
+
+/* 초기 몇개 방을 만들건지 n으로 결정 */
+FooBar* fooBarCreate(int n){
+    FooBar* obj = (FooBar *)malloc(sizeof(FooBar));
+    obj->n = n;
+    sem_init(&obj->foo, 0, 0);
+    sem_init(&obj->bar, 0, 1);
+    return obj;
+}
+
+int main(){
+    int n;
+    scanf("%d",&n);
+    FooBar* obj=fooBarCreate(n);     //구조체 포인터 생성
+    pthread_t a,b;
+    pthread_create(&a,NULL,foo,obj); //생성한 객체 obj가 스레드 함수의 매개변수로 넘겨진다.
+    pthread_create(&b,NULL,bar,obj);
+    pthread_join(a,NULL);
+    pthread_join(b,NULL);
+    return 0;
+}
+```
