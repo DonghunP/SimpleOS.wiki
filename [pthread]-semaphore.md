@@ -15,16 +15,18 @@ int pthread_create(pthread_t *thread,               // 스레드 식별자
 void *foo(FooBar* obj){
     for(int i=0; i<obj->n; i++)
     {
-
-
+        sem_wait(&obj->bar);
+        printFoo();
+        sem_post(&obj->foo);
     }
 }
 
 void *bar(FooBar* obj){
     for(int i=0; i<obj->n; i++)
     {
-
-
+        sem_wait(&obj->foo);
+        printBar();
+        sem_post(&obj->bar);
     }
 }
 
@@ -32,6 +34,8 @@ void *bar(FooBar* obj){
 
 
 ```c
+#include <pthread.h>
+#iclude <semaphore.h>
 typedef struct{
     int n;
     sem_t foo;
@@ -50,10 +54,10 @@ FooBar* fooBarCreate(int n){
 int main(){
     int n;
     scanf("%d",&n);
-    FooBar* obj=fooBarCreate(n);     //구조체 포인터 생성
+    FooBar* obj=fooBarCreate(n);     // 구조체 포인터 생성
     pthread_t a,b;
-    pthread_create(&a,NULL,foo,obj); //생성한 객체 obj가 스레드 함수의 매개변수로 넘겨진다.
-    pthread_create(&b,NULL,bar,obj);
+    pthread_create(&a,NULL,foo,obj); // 생성한 객체 obj가 스레드 함수의 매개변수로 넘겨진다.
+    pthread_create(&b,NULL,bar,obj); // 객체 안에는 
     pthread_join(a,NULL);
     pthread_join(b,NULL);
     return 0;
