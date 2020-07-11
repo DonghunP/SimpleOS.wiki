@@ -38,7 +38,7 @@ void *bar(FooBar* obj){
 
 ```c
 #include <pthread.h>
-#iclude <semaphore.h>
+#include <semaphore.h>
 typedef struct{
     int n;
     sem_t foo;
