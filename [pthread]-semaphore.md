@@ -9,6 +9,9 @@ int pthread_create(pthread_t *thread,               // 스레드 식별자
                    void *(*start_routine)(void *),  // 스레드 함수(함수 포인터)
                    void *arg);                      // 스레드 함수에 넘겨질 매개변수
 
+
+int pthread_join(pthread_t thread,                  // 끝나길 기다리려는 스레드 명시
+                 void **value_ptr);                 // 반환 값에 대한 포인터
 ```
 
 ```c
