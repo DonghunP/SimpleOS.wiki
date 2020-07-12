@@ -20,7 +20,7 @@ void *foo(FooBar* obj){
     {
         sem_wait(&obj->bar);  // (1) bar 방문을 먼저 연다
         printFoo();
-        sem_post(&obj->foo);  // (2) 키를 foo 에게 넘겨준다.
+        sem_post(&obj->foo);  // (2) 방을 열 권한을 foo 에게 넘겨준다.
     }
 }
 
@@ -50,7 +50,7 @@ FooBar* fooBarCreate(int n){
     FooBar* obj = (FooBar *)malloc(sizeof(FooBar));
     obj->n = n;
     sem_init(&obj->foo, 0, 0);
-    sem_init(&obj->bar, 0, 1);  // 키 한개를 bar에게 먼저 준다.
+    sem_init(&obj->bar, 0, 1);  // 방 열 권환을 bar에게 먼저 준다.
     return obj;
 }
 
