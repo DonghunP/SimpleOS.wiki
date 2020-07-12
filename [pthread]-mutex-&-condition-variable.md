@@ -62,5 +62,12 @@ Pthread_mutex_unlock(&lock);
 ```
 컨디션 변수 사용을 위해서는 컨디션 변수와 연결된 LOCK이 반드시 존재해야 한다.  
 
+---
+[20.07.12]  
+본인은 조건 변수가 ready변수라고 생각하였다. 하지만, 그렇지 않고 cond 변수가 따로 존재한다. 그렇다면 ready 변수는 왜 필요한 것일까?  
+  
+<U>ready 변수와 while문 없이</U> <strong>Pthread_cond_signal(&cond)</strong>로 시그널 주고, **Pthread_cond_wait(&cond, &lock)** 로 깨워나는 방법으로 사용하면 되지 않느냐 라고 생각할 지도 모르겠다.  
+  
+하지만, 책의 설명에 따르면 while과 ready는 부주의하게 시그널이 가더라도, (while문으로) ready를 재검사하여 **스레드를 깨우는 것을 막는 역할을 한다**고 나와있다.
 
 
