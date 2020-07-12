@@ -40,15 +40,15 @@ int pthread_mutex_timedlock(pthread_mutex_t *mutex,  // trylock + 타임아웃 �
   
 **컨디션 변수**
 ```c
-int pthread_cond_wait(pthread_cond_t *cond,    // 호출 스레드를 수면(Sleep)상태로 만들고, 키 반납. 다른 스레드로부터 시그널 대기
-                     pthread_mutex_t *mutex);  // (시그널을 받으면) 리턴 직전에 Lock을 다시 획득.
+int pthread_cond_wait(pthread_cond_t *cond,   // 호출 스레드를 수면(Sleep)상태로 만들고, 키 반납. 다른 스레드로부터 시그널 대기
+                     pthread_mutex_t *mutex); // (시그널을 받으면) 리턴 직전에 Lock을 다시 획득.
 int pthread_cond_signal(pthread_cond_t *cond); 
 
 //e.g.
-/* thread 1 */
 pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER; // Lock과 Cond 변수 초기화
 pthread_cond_t  cond = PTHREAD_COND_INITIALIZER;
 
+/* thread 1 */
 Pthread_mutex_lock(&lock);
 while(ready == 0)                                 // ready변수가 0이라면, 
     Pthread_cond_wait(&cond, &lock);              // 호출 스레드를 sleep 상태로 만든다. 시그널 대기.
@@ -69,5 +69,24 @@ Pthread_mutex_unlock(&lock);
 <U>ready 변수와 while문 없이</U> <strong>Pthread_cond_signal(&cond)</strong>로 시그널 주고, **Pthread_cond_wait(&cond, &lock)** 로 깨워나는 방법으로 사용하면 되지 않느냐 라고 생각할 지도 모르겠다.  
   
 하지만, 책의 설명에 따르면 while과 ready는 부주의하게 시그널이 가더라도, (while문으로) ready를 재검사하여 **스레드를 깨우는 것을 막는 역할을 한다**고 나와있다.
+  
+[20.07.12]  
+mutex를 단순 상호배제를 위해서만 쓸거면 조건변수(cond)가 필요 없다. 아래와 같이 쓰면 된다. 
+```c
+pthread_mutex_t lock;
 
+/* thread 1 */
+pthread_mutex_lock(&lock);
+...
+Pthread_mutex_unlock(&lock);
+
+/* thread 2 */
+pthread_mutex_lock(&lock);
+...
+Pthread_mutex_unlock(&lock);
+
+/* main */
+pthread_mutex_init(&lock, NULL);
+```  
+다만, 상호배제 외에 동기화 문제 까지 고려한다면 조건변수(cond)를 위 처럼 써야 한다. 
 
