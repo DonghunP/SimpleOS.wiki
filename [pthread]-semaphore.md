@@ -1,7 +1,7 @@
 ```c
 int sem_init( sem_t * sem,        // 초기화 해야할 세마포어
  	      int pshared,        // 프로세스간 공유여부를 설정하는 값
- 	      unsigned value);    // 쵝화된 세마포어레 할당하는 값
+ 	      unsigned value);    // 최적화된 세마포어에 할당하는 값
 
 
 int pthread_create(pthread_t *thread,               // 스레드 식별자
